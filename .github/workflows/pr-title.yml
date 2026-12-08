@@ -3,9 +3,10 @@ name: PR title
 # PRs are squash-merged with the PR title as the commit title, so the title must
 # be a conventional commit for git-cliff to place it in the changelog.
 on:
-  # pull_request_target so fork PRs get a token that can read the PR. Safe
-  # here: the job runs no code from the PR and checks out nothing.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  # pull_request, not pull_request_target: GitHub restricts the latter on public
+  # repositories by default. A read-only token is enough here, as the job only
+  # reads the PR title, for fork and Dependabot PRs too.
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
